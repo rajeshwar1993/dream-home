@@ -32,35 +32,74 @@ To create the most user-friendly and comprehensive property management platform 
 
 ## Core Features & Functionality
 
-### Phase 1: Foundation (MVP)
-- User authentication and authorization (multi-role: Agent, Owner, Buyer)
-- Basic property listing creation and management
-- Property search and filtering
-- User profiles and account management
-- Responsive design with light/dark theme support
+### Phase 1: Foundation & Bare Minimum (Current Scope)
 
-### Phase 2: Enhanced Listings
-- Advanced property details (photos, virtual tours, documents)
-- Map integration and location services
-- Favorites/watchlist functionality
-- Basic inquiry and messaging system
+This phase focuses on establishing the basic project infrastructure and proving the core concept works with minimal viable features.
 
-### Phase 3: Professional Tools
-- Agent dashboard with analytics
-- Lead management and tracking
-- Bulk operations for listings
-- Advanced search with AI-powered recommendations
+#### 1.1 Project Infrastructure Setup
+- **Next.js 15 Application**: Initialize with App Router and TypeScript
+- **Tailwind CSS Integration**: Complete setup with custom theme configuration
+- **Shadcn UI Setup**: Install and configure component library
+- **Supabase Integration**: Database connection and basic configuration
+- **Development Environment**: ESLint, Prettier, and basic tooling
+- **Storybook Setup**: Component documentation and testing environment
 
-### Phase 4: Advanced Features
-- Virtual tour integration
-- Market analytics and insights
-- Mobile application
-- Third-party integrations (MLS, CRM systems)
+#### 1.2 Authentication Foundation
+- **Basic User Registration**: Email/password signup
+- **User Login/Logout**: Simple authentication flow
+- **User Session Management**: Persistent login state
+- **Basic User Roles**: Simple differentiation (Owner, Buyer)
+- **Protected Routes**: Basic route protection
+
+#### 1.3 Core Property Management
+- **Property Creation Form**: Basic listing creation with essential fields:
+  - Property title
+  - Description
+  - Price
+  - Property type (House, Apartment, etc.)
+  - Basic location (city/area)
+  - Contact information
+- **Property List View**: Simple grid/list of all properties
+- **Property Detail View**: Individual property page with basic information
+- **Basic CRUD Operations**: Create, Read, Update, Delete properties
+
+#### 1.4 Minimal Search & Browse
+- **Property Listing Page**: Display all available properties
+- **Basic Search**: Simple text search by title/description
+- **Basic Filtering**: Filter by property type and price range
+- **Responsive Layout**: Mobile-friendly design
+
+#### 1.5 Design System Foundation
+- **Theme Configuration**: Light/dark mode setup
+- **Basic Component Library**: Essential atoms (Button, Input, Card)
+- **Typography System**: Consistent text styling
+- **Color Palette**: Theme-based color system
+- **Spacing System**: Consistent margins and padding
+
+#### 1.6 Quality Assurance
+- **Basic Testing Setup**: Unit test configuration
+- **Storybook Stories**: For all created components
+- **TypeScript Configuration**: Strict typing enabled
+- **Accessibility Basics**: Semantic HTML and ARIA labels
+- **Performance Optimization**: Basic Next.js optimizations
+
+### Success Criteria for Phase 1
+- [ ] User can register and login
+- [ ] User can create a basic property listing
+- [ ] User can view all property listings
+- [ ] User can view individual property details
+- [ ] User can edit/delete their own listings
+- [ ] User can perform basic search and filtering
+- [ ] Application works on desktop and mobile
+- [ ] Light/dark theme toggle works
+- [ ] All components have Storybook stories
+- [ ] No TypeScript errors
+- [ ] Basic accessibility compliance
 
 ## Technical Requirements
 
 ### Technology Stack
-- **Frontend**: Next.js 14+ with App Router
+- **Frontend**: Next.js 15 with App Router
 - **Styling**: Tailwind CSS with Shadcn UI components
 - **Database**: Supabase (PostgreSQL)
 - **Authentication**: Supabase Auth
@@ -139,31 +178,37 @@ To create the most user-friendly and comprehensive property management platform 
 - Regular security audits
 - Secure API endpoints with proper authorization
 
-## Project Timeline & Phases
+## Project Timeline
 
-### Phase 1: Foundation (Months 1-2)
-- Project setup and architecture
-- Basic authentication and user management
-- Core listing CRUD operations
-- Basic search functionality
+### Phase 1: Foundation & MVP (Current Focus - 6-8 weeks)
 
-### Phase 2: Enhanced Experience (Months 3-4)
-- Advanced listing features
-- Map integration
-- Messaging system
-- Mobile responsiveness optimization
+**Week 1-2: Project Infrastructure**
+- Next.js 15 project setup with TypeScript
+- Tailwind CSS and Shadcn UI configuration
+- Supabase setup and basic schema design
+- Development tooling (ESLint, Prettier, Storybook)
+- Basic CI/CD pipeline
 
-### Phase 3: Professional Tools (Months 5-6)
-- Agent dashboard
-- Analytics and reporting
-- Bulk operations
-- Advanced search algorithms
+**Week 3-4: Authentication & Core Components**
+- User authentication system
+- Basic component library (atoms and molecules)
+- Theme system implementation
+- Database schema for users and properties
+- Storybook stories for all components
 
-### Phase 4: Scale & Optimize (Months 7-8)
+**Week 5-6: Property Management**
+- Property CRUD operations
+- Property creation and editing forms
+- Property listing and detail pages
+- Basic search and filtering
+- User role-based access control
+
+**Week 7-8: Polish & Testing**
+- Responsive design implementation
+- Accessibility improvements
+- Testing and bug fixes
 - Performance optimization
-- Advanced integrations
-- Mobile app development
-- Market expansion features
+- Documentation updates
 
 ## Technical Constraints & Assumptions
 
@@ -191,15 +236,42 @@ To create the most user-friendly and comprehensive property management platform 
 - **User adoption** → Mitigation: Focused marketing and referral programs
 - **Regulatory changes** → Mitigation: Flexible architecture and compliance monitoring
 
-## Future Considerations
+## Future Scope (Post Phase 1)
 
+### Phase 2: Enhanced Listings (Future)
+- Advanced property details (multiple photos, virtual tours, documents)
+- Map integration and location services
+- Favorites/watchlist functionality
+- Basic inquiry and messaging system
+- Image upload and management
+- Property comparison features
+
+### Phase 3: Professional Tools (Future)
+- Real estate agent dashboard with analytics
+- Lead management and tracking system
+- Bulk operations for listings
+- Advanced search with AI-powered recommendations
+- Market insights and reporting
+- CRM integration capabilities
+
+### Phase 4: Advanced Features (Future)
+- Virtual tour integration
+- Market analytics and insights
+- Mobile application development
+- Third-party integrations (MLS, CRM systems)
 - AI-powered property recommendations
 - Blockchain integration for property verification
-- Virtual reality property tours
 - International market expansion
 - Integration with IoT devices for smart homes
 - Machine learning for price predictions
 
+### Long-term Vision
+- Multi-language support
+- Advanced analytics and reporting
+- API for third-party developers
+- White-label solutions for agencies
+- Enterprise features and pricing tiers
+
 ---
 
-This PRD will be updated as the project evolves and new requirements are identified through user feedback and market research.
+**Note**: This PRD focuses on Phase 1 as the immediate deliverable. Future phases will be planned and detailed based on Phase 1 success, user feedback, and market validation. The document will be updated as the project evolves and new requirements are identified.
