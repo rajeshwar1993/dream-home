@@ -1,0 +1,1 @@
+export { default, badgeVariants } from './Badge'
