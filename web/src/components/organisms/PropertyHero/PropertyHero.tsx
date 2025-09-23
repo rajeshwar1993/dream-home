@@ -1,50 +1,32 @@
-'use client'
-
-import { HTMLAttributes, forwardRef, useState } from 'react'
+import { HTMLAttributes, forwardRef } from 'react'
 import Image from 'next/image'
-import { ChevronLeft, ChevronRight, Heart } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { PropertyImage } from '@/types/property'
-import IconButton from '@/components/atoms/IconButton'
 import PriceDisplay from '@/components/atoms/PriceDisplay'
 import Badge from '@/components/atoms/Badge'
 
 interface PropertyHeroProps extends HTMLAttributes<HTMLDivElement> {
-  images: PropertyImage[]
+  image: PropertyImage
   price: number
   currency?: string
   period?: string | undefined
   status?: 'available' | 'pending' | 'sold' | 'rented'
   featured?: boolean
-  onFavoriteToggle?: () => void
-  isFavorite?: boolean
+  showFavoriteButton?: boolean
 }
 
 const PropertyHero = forwardRef<HTMLDivElement, PropertyHeroProps>(
   ({
     className,
-    images,
+    image,
     price,
     currency = 'USD',
     period,
     status = 'available',
     featured = false,
-    onFavoriteToggle,
-    isFavorite = false,
+    showFavoriteButton = false,
     ...props
   }, ref) => {
-
-    const [currentImageIndex, setCurrentImageIndex] = useState(0)
-
-    const nextImage = () => {
-      setCurrentImageIndex((prev) => (prev + 1) % images.length)
-    }
-
-    const prevImage = () => {
-      setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length)
-    }
-
-    const currentImage = images[currentImageIndex]
 
     const getStatusVariant = (status: string) => {
       switch (status) {
@@ -71,38 +53,14 @@ const PropertyHero = forwardRef<HTMLDivElement, PropertyHeroProps>(
         {...props}
       >
         {/* Main Image */}
-        {currentImage && (
-          <Image
-            src={currentImage.url}
-            alt={currentImage.alt}
-            fill
-            className="object-cover"
-            priority
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
-          />
-        )}
-
-        {/* Navigation Arrows */}
-        {images.length > 1 && (
-          <>
-            <IconButton
-              icon={<ChevronLeft className="w-5 h-5" />}
-              variant="navigation"
-              size="md"
-              className="absolute left-4 top-1/2 -translate-y-1/2"
-              onClick={prevImage}
-              aria-label="Previous image"
-            />
-            <IconButton
-              icon={<ChevronRight className="w-5 h-5" />}
-              variant="navigation"
-              size="md"
-              className="absolute right-4 top-1/2 -translate-y-1/2"
-              onClick={nextImage}
-              aria-label="Next image"
-            />
-          </>
-        )}
+        <Image
+          src={image.url}
+          alt={image.alt}
+          fill
+          className="object-cover"
+          priority
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
+        />
 
         {/* Top overlay with badges */}
         <div className="absolute top-4 left-4 right-4 flex justify-between items-start">
@@ -117,21 +75,10 @@ const PropertyHero = forwardRef<HTMLDivElement, PropertyHeroProps>(
             )}
           </div>
 
-          {/* Favorite button */}
-          <IconButton
-            icon={
-              <Heart
-                className={cn(
-                  'w-5 h-5',
-                  isFavorite ? 'fill-red-500 text-red-500' : 'text-white'
-                )}
-              />
-            }
-            variant="navigation"
-            size="md"
-            onClick={onFavoriteToggle}
-            aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-          />
+          {/* Optional space for favorite button - would be added as client island */}
+          {showFavoriteButton && (
+            <div className="w-10 h-10" /> // Placeholder for client-side favorite button
+          )}
         </div>
 
         {/* Bottom overlay with price */}
@@ -147,31 +94,12 @@ const PropertyHero = forwardRef<HTMLDivElement, PropertyHeroProps>(
           </div>
         </div>
 
-        {/* Image counter */}
-        {images.length > 1 && (
-          <div className="absolute bottom-4 right-4">
-            <div className="bg-black/50 backdrop-blur-sm rounded-full px-3 py-1 text-white text-sm">
-              {currentImageIndex + 1} / {images.length}
+        {/* Image caption overlay */}
+        {image.caption && (
+          <div className="absolute bottom-20 left-4 right-4">
+            <div className="bg-black/50 backdrop-blur-sm rounded-lg px-3 py-2 text-white text-sm">
+              {image.caption}
             </div>
-          </div>
-        )}
-
-        {/* Image indicators */}
-        {images.length > 1 && (
-          <div className="absolute bottom-16 left-1/2 -translate-x-1/2 flex gap-2">
-            {images.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentImageIndex(index)}
-                className={cn(
-                  'w-2 h-2 rounded-full transition-all',
-                  index === currentImageIndex
-                    ? 'bg-white'
-                    : 'bg-white/50 hover:bg-white/75'
-                )}
-                aria-label={`Go to image ${index + 1}`}
-              />
-            ))}
           </div>
         )}
       </div>

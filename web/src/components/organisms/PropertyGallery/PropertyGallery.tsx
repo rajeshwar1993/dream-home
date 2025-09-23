@@ -1,10 +1,7 @@
-'use client'
-
-import { HTMLAttributes, forwardRef, useState } from 'react'
+import { HTMLAttributes, forwardRef } from 'react'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { PropertyImage } from '@/types/property'
-import GalleryThumbnail from '@/components/molecules/GalleryThumbnail'
 
 interface PropertyGalleryProps extends HTMLAttributes<HTMLDivElement> {
   images: PropertyImage[]
@@ -12,6 +9,7 @@ interface PropertyGalleryProps extends HTMLAttributes<HTMLDivElement> {
   showTitle?: boolean
   thumbnailSize?: 'sm' | 'md' | 'lg'
   mainImageHeight?: string
+  selectedImageIndex?: number
 }
 
 const PropertyGallery = forwardRef<HTMLDivElement, PropertyGalleryProps>(
@@ -22,10 +20,9 @@ const PropertyGallery = forwardRef<HTMLDivElement, PropertyGalleryProps>(
     showTitle = true,
     thumbnailSize = 'md',
     mainImageHeight = 'h-96',
+    selectedImageIndex = 0,
     ...props
   }, ref) => {
-
-    const [selectedImageIndex, setSelectedImageIndex] = useState(0)
 
     if (!images || images.length === 0) {
       return (
@@ -42,7 +39,7 @@ const PropertyGallery = forwardRef<HTMLDivElement, PropertyGalleryProps>(
       )
     }
 
-    const selectedImage = images[selectedImageIndex]
+    const selectedImage = images[selectedImageIndex] || images[0]
 
     if (!selectedImage) {
       return (
@@ -59,13 +56,6 @@ const PropertyGallery = forwardRef<HTMLDivElement, PropertyGalleryProps>(
       )
     }
 
-    const handleThumbnailSelect = (image: PropertyImage) => {
-      const index = images.findIndex(img => img.id === image.id)
-      if (index !== -1) {
-        setSelectedImageIndex(index)
-      }
-    }
-
     return (
       <div
         className={cn('space-y-6', className)}
@@ -79,7 +69,7 @@ const PropertyGallery = forwardRef<HTMLDivElement, PropertyGalleryProps>(
           </h2>
         )}
 
-        {/* Main Image Display */}
+        {/* Main Image Display - Server Rendered */}
         <div className={cn(
           'relative w-full rounded-lg overflow-hidden bg-muted',
           mainImageHeight
@@ -90,7 +80,6 @@ const PropertyGallery = forwardRef<HTMLDivElement, PropertyGalleryProps>(
             fill
             className="object-cover"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
-            priority={selectedImageIndex === 0}
           />
 
           {/* Image Caption */}
@@ -108,55 +97,76 @@ const PropertyGallery = forwardRef<HTMLDivElement, PropertyGalleryProps>(
           </div>
         </div>
 
-        {/* Thumbnail Grid */}
+        {/* Thumbnail Grid - Server Rendered with Client Interaction */}
         {images.length > 1 && (
           <div className="space-y-3">
             <h3 className="text-lg font-medium text-foreground">
               All Photos ({images.length})
             </h3>
 
-            <div className="grid grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
+            {/* Desktop Thumbnail Grid */}
+            <div className="hidden md:grid grid-cols-6 lg:grid-cols-8 gap-3">
               {images.map((image, index) => (
-                <GalleryThumbnail
+                <div
                   key={image.id}
-                  image={image}
-                  isActive={index === selectedImageIndex}
-                  size={thumbnailSize}
-                  onSelect={handleThumbnailSelect}
-                />
+                  className={cn(
+                    'relative rounded-lg overflow-hidden cursor-pointer transition-all duration-200',
+                    'border-2 hover:border-primary/50',
+                    thumbnailSize === 'sm' ? 'h-16 w-16' :
+                    thumbnailSize === 'md' ? 'h-20 w-20' : 'h-24 w-24',
+                    {
+                      'border-primary shadow-md': index === selectedImageIndex,
+                      'border-border': index !== selectedImageIndex,
+                    }
+                  )}
+                >
+                  <Image
+                    src={image.url}
+                    alt={image.alt}
+                    fill
+                    className="object-cover"
+                    sizes={`${thumbnailSize === 'sm' ? '64px' : thumbnailSize === 'md' ? '80px' : '96px'}`}
+                  />
+
+                  {/* Active state indicator */}
+                  {index === selectedImageIndex && (
+                    <div className="absolute inset-0 bg-primary/20 flex items-center justify-center">
+                      <div className="w-3 h-3 bg-primary rounded-full" />
+                    </div>
+                  )}
+                </div>
               ))}
+            </div>
+
+            {/* Mobile Grid Layout */}
+            <div className="block md:hidden">
+              <div className="grid grid-cols-2 gap-3">
+                {images.slice(1, 5).map((image) => (
+                  <div
+                    key={image.id}
+                    className="relative aspect-square rounded-lg overflow-hidden bg-muted"
+                  >
+                    <Image
+                      src={image.url}
+                      alt={image.alt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 50vw, 25vw"
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {images.length > 5 && (
+                <div className="mt-3 text-center">
+                  <p className="text-sm text-muted-foreground">
+                    +{images.length - 5} more photos
+                  </p>
+                </div>
+              )}
             </div>
           </div>
         )}
-
-        {/* Grid Layout for Mobile */}
-        <div className="block md:hidden">
-          <div className="grid grid-cols-2 gap-3">
-            {images.slice(1, 5).map((image) => (
-              <div
-                key={image.id}
-                className="relative aspect-square rounded-lg overflow-hidden bg-muted cursor-pointer"
-                onClick={() => handleThumbnailSelect(image)}
-              >
-                <Image
-                  src={image.url}
-                  alt={image.alt}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-              </div>
-            ))}
-          </div>
-
-          {images.length > 5 && (
-            <div className="mt-3 text-center">
-              <p className="text-sm text-muted-foreground">
-                +{images.length - 5} more photos
-              </p>
-            </div>
-          )}
-        </div>
       </div>
     )
   }

@@ -1,36 +1,42 @@
 # Phase 2: Property Display Page Implementation
 
 ## Objective
-Create a comprehensive property display page that showcases individual property listings with detailed information, high-quality images, and interactive elements. This phase builds upon Phase 1's foundation to implement a static property listing page that follows the design specifications in `Listing01.png`, utilizing the established theme system, component library, and atomic design principles.
+Create a comprehensive property display page that showcases individual property listings with detailed information and high-quality images. This phase builds upon Phase 1's foundation to implement a server-side rendered property listing page that follows the design specifications in `Listing01.png`, utilizing the established theme system, component library, and atomic design principles. The page should be primarily server-side rendered for optimal performance and SEO, with only interactive elements requiring client-side rendering.
 
 ## Refined Requirements
 
 ### Core Features
-- **Property Display Page**: Dynamic route `/property/[id]` with detailed property information
-- **Image Gallery**: Hero image section with navigation and thumbnail gallery
-- **Property Details**: Comprehensive property information grid with pricing and specifications
-- **Contact Actions**: Call-to-action buttons for user engagement (Request Tour, Contact Agent)
+- **Property Display Page**: Dynamic route `/property/[id]` with server-side rendered property information
+- **Static Hero Image**: Primary property image display without carousel functionality
+- **Image Gallery**: Thumbnail gallery with server-side rendering and client-side interaction
+- **Property Details**: Comprehensive property information grid with pricing and specifications (SSR)
+- **Contact Actions**: Interactive buttons for user engagement (Request Tour, Contact Agent) - client-side
 - **Responsive Design**: Mobile-first approach with seamless desktop experience
 - **Theme Integration**: Full light/dark mode support using established theme system
+- **SEO Optimization**: Server-side rendering for optimal search engine performance
 
 ### Architecture Requirements
+- **Server-Side Rendering**: Maximize SSR for content, minimize client-side JavaScript
 - **Atomic Design Components**: Build reusable components following atoms → molecules → organisms structure
 - **TypeScript Integration**: Strict typing for property data structures and component props
-- **Next.js Optimization**: Leverage Next.js Image component for optimal performance
+- **Next.js Optimization**: Leverage Next.js Image component and SSR capabilities
+- **Client-Side Islands**: Only interactive elements (buttons, forms) use client components
 - **Accessibility**: WCAG 2.1 AA compliance with proper ARIA labels and keyboard navigation
 - **Storybook Coverage**: Complete documentation for all new components
 
 ### Success Criteria
-- [ ] Property display page renders correctly at `/property/[id]`
-- [ ] Hero image section with navigation arrows functions properly
-- [ ] Property information grid displays all required details
-- [ ] Gallery section shows multiple property images
-- [ ] Contact action buttons are properly styled and accessible
+- [ ] Property display page renders correctly at `/property/[id]` with SSR
+- [ ] Static hero image section displays primary property image
+- [ ] Property information grid displays all required details (SSR)
+- [ ] Gallery section shows multiple property images with client-side interaction
+- [ ] Contact action buttons function properly with client-side handlers
 - [ ] Page is fully responsive across all breakpoints
 - [ ] Light/dark theme switching works seamlessly
 - [ ] All components have corresponding Storybook stories
 - [ ] TypeScript compilation passes with no errors
 - [ ] Accessibility testing passes WCAG 2.1 AA standards
+- [ ] Page loads with minimal JavaScript hydration
+- [ ] SEO metadata is properly generated server-side
 
 ## Detailed Task Breakdown
 
@@ -99,46 +105,47 @@ Create a comprehensive property display page that showcases individual property 
 
 ### 4. Organism Components Development (75 minutes)
 #### 4.1 Property Hero Section
-- [ ] Create `src/components/organisms/PropertyHero/PropertyHero.tsx`
-- [ ] Implement large image display with Next.js Image optimization
-- [ ] Add navigation arrows for image carousel functionality
-- [ ] Include overlay information (price, status, favorite button)
-- [ ] Ensure responsive behavior and touch support
+- [ ] Create `src/components/organisms/PropertyHero/PropertyHero.tsx` (SSR)
+- [ ] Implement static large image display with Next.js Image optimization
+- [ ] Include overlay information (price, status badges) - server-rendered
+- [ ] Add optional favorite button as client-side island
+- [ ] Ensure responsive behavior without JavaScript dependencies
 
 #### 4.2 Property Information Grid
-- [ ] Create `src/components/organisms/PropertyInfo/PropertyInfo.tsx`
+- [ ] Create `src/components/organisms/PropertyInfo/PropertyInfo.tsx` (SSR)
 - [ ] Display comprehensive property details in organized grid
-- [ ] Include property title, description, and key statistics
+- [ ] Include property title, description, and key statistics - server-rendered
 - [ ] Add responsive column layout (1-col mobile, 2-col desktop)
 - [ ] Implement proper typography hierarchy
 
 #### 4.3 Property Gallery Section
-- [ ] Create `src/components/organisms/PropertyGallery/PropertyGallery.tsx`
-- [ ] Display multiple property images in grid layout
-- [ ] Include thumbnail navigation and modal view capability
-- [ ] Add proper image lazy loading and optimization
-- [ ] Implement keyboard navigation and accessibility
+- [ ] Create `src/components/organisms/PropertyGallery/PropertyGallery.tsx` (SSR + Client)
+- [ ] Server-render initial gallery layout and images
+- [ ] Add client-side interaction for thumbnail selection
+- [ ] Implement proper image lazy loading and optimization
+- [ ] Add keyboard navigation and accessibility
 
 #### 4.4 Property Actions Section
-- [ ] Create `src/components/organisms/PropertyActions/PropertyActions.tsx`
-- [ ] Include primary action buttons (Request Tour, Contact Agent)
-- [ ] Add sharing functionality and favorite toggle
+- [ ] Create `src/components/organisms/PropertyActions/PropertyActions.tsx` (SSR + Client)
+- [ ] Server-render agent information and static content
+- [ ] Add client-side island for interactive buttons (Request Tour, Contact Agent)
 - [ ] Implement proper button grouping and spacing
 - [ ] Ensure mobile-friendly touch targets
 
 ### 5. Page Implementation (45 minutes)
-#### 5.1 Property Display Page
-- [ ] Create `src/app/property/[id]/page.tsx` using App Router
-- [ ] Implement proper page structure and layout
-- [ ] Add metadata generation for SEO
-- [ ] Include error handling for invalid property IDs
-- [ ] Ensure proper page performance optimization
+#### 5.1 Property Display Page (SSR)
+- [ ] Create `src/app/property/[id]/page.tsx` as server component
+- [ ] Implement server-side data fetching and rendering
+- [ ] Add metadata generation for SEO optimization
+- [ ] Include error handling for invalid property IDs with proper error pages
+- [ ] Ensure optimal page performance with minimal client-side JavaScript
 
 #### 5.2 Page Layout Integration
-- [ ] Integrate all organism components into cohesive layout
-- [ ] Add proper spacing and visual hierarchy
+- [ ] Integrate all SSR organism components into cohesive layout
+- [ ] Add client-side islands only where interactivity is required
 - [ ] Implement responsive breakpoints and mobile optimization
 - [ ] Include proper loading states and error boundaries
+- [ ] Optimize for Core Web Vitals and first paint performance
 
 ### 6. Storybook Documentation (45 minutes)
 #### 6.1 Atom Component Stories
